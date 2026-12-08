@@ -1,5 +1,6 @@
+
 import { Stack } from 'expo-router';
-import { Text } from 'react-native';
+import { Platform } from 'react-native';
 import { useFonts } from 'expo-font';
 
 import {
@@ -15,17 +16,17 @@ import { AuthProvider } from '../context/AuthContext';
 import { Yukleniyor } from '../components/UI';
 
 export default function RootLayout() {
-  const [fontsLoaded, error] = useFonts({
-    MarckScript_400Regular,
-    Andika_400Regular,
-    Andika_700Bold,
-  });
+  const [fontsLoaded, error] = useFonts(
+    Platform.OS === 'web'
+      ? {}
+      : {
+          MarckScript_400Regular,
+          Andika_400Regular,
+          Andika_700Bold,
+        }
+  );
 
-  if (error) {
-    return <Text>Fontlar yüklenemedi.</Text>;
-  }
-
-  if (!fontsLoaded) {
+  if (!fontsLoaded && !error && Platform.OS !== 'web') {
     return <Yukleniyor />;
   }
 

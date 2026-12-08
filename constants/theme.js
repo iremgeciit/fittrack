@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 export const COLORS = {
   primary: '#505C83',
   secondary: '#41639B',
@@ -25,7 +26,15 @@ export const COLORS = {
 };
 
 export const FONTS = {
-  title: 'MarckScript_400Regular',
-  regular: 'Andika_400Regular',
-  bold: 'Andika_700Bold',
+  title: Platform.OS === 'web'
+    ? 'cursive'
+    : 'MarckScript_400Regular',
+
+  regular: Platform.OS === 'web'
+    ? 'Arial'
+    : 'Andika_400Regular',
+
+  bold: Platform.OS === 'web'
+    ? 'Arial'
+    : 'Andika_700Bold',
 };
